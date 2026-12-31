@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 const URL_CONAB = 'https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosSemanalRegiaoImediata.txt';
 const PRODUTOS = { 4744: 'Soja', 4742: 'Milho' };
-const REGIOES = { 150015: 'Santarém (PA)', 510007: 'Sinop (MT)', 510008: 'Sorriso (MT)' };
+const REGIOES = { 150015: 'Santarém (PA)', 510007: 'Sinop (MT)', 510008: 'Sorriso (MT)', 150007: 'Paragominas (PA)', 150012: 'Redenção (PA)', 510001: 'Cuiabá (MT)', 510015: 'Água Boa (MT)', 510016: 'Rondonópolis (MT)', 510017: 'Primavera do Leste (MT)' };
 const iso = (d) => d.trim().split('-').reverse().join('-');
 
 export function lerConab(texto) {

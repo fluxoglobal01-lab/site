@@ -37,7 +37,7 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:.94rem;mar
 .sino{margin-left:auto;position:relative;display:grid;place-items:center;width:44px;height:44px;color:var(--tinta);border-radius:12px}.sino:hover{background:var(--papel)}
 .sair{background:none;border:1px solid var(--linha2);border-radius:99px;min-height:44px;padding:6px 16px;cursor:pointer}.sair:hover{border-color:var(--verde)}
 .bola{position:absolute;top:1px;right:0;background:var(--ouro);color:#1b1503;border-radius:99px;min-width:20px;padding:0 5px;text-align:center;font-size:.78rem;font-weight:700;line-height:20px}
-nav{position:fixed;inset:auto 0 0;z-index:3;background:#091620;border-top:1px solid var(--linha);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;inset:auto 0 0;z-index:3;background:#091620;border-top:1px solid var(--linha);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding-bottom:env(safe-area-inset-bottom)}
 nav a{min-height:62px;display:grid;place-content:center;justify-items:center;gap:2px;color:var(--fraco);text-decoration:none;font-weight:600;font-size:.84rem}nav [aria-current]{color:var(--verde)}
 main:not(.porta){max-width:1180px;margin:auto;padding:20px 20px 104px;display:grid;gap:18px}
 .filtros{display:grid;gap:12px}.busca{position:relative}.busca .ic{position:absolute;left:15px;top:13px;color:var(--fraco)}.busca input{padding-left:47px;border-radius:99px}
@@ -52,13 +52,19 @@ main:not(.porta){max-width:1180px;margin:auto;padding:20px 20px 104px;display:gr
 .chamada .bt{width:100%;min-height:54px;box-shadow:0 8px 26px -10px var(--verde)}
 .lista{display:grid;gap:12px}.linha{display:grid;gap:14px}.linha .bts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .frete{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}.frete form,.frete form label{grid-template-columns:minmax(0,1fr)}.conta{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.conta dl{margin:0}.conta dl>div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--linha)}.conta dt{display:grid}.conta dd{margin:0;font-weight:600;white-space:nowrap}.conta .valor{font-size:2.2rem;display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline}.conta .valor small{margin:0}
+.avalia{grid-column:1/-1;border-top:1px solid var(--linha);padding-top:12px}section>.avalia{border:0;padding:0}.avalia summary{cursor:pointer;min-height:44px;align-content:center}.avalia summary>*,.avalia>p>*{margin:0 10px 0 0}.avalia>*>.peq{display:inline-block}.avalia .conta{margin-top:10px}
 .mercado{display:grid;gap:14px}.mercado ul{list-style:none;margin:6px 0 0;padding:0}.mercado li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--linha)}.mercado li>.peq{grid-column:1/-1}.mercado b{font:700 1.2rem Sora}.mercado li:last-child{padding-bottom:0}
 .grade{display:grid;gap:14px}.radar{display:grid;gap:12px;align-content:space-between}.barra{width:100%;height:6px;border-radius:9px;display:block}.pontas{flex-wrap:wrap}
+.chuvas{display:grid;gap:10px}.aviso{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.chuvas summary{cursor:pointer;color:var(--claro);padding:8px 0}.chuvas ul{list-style:none;margin:6px 0 0;padding:0}.chuvas li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--linha)}.chuvas li>:first-child{flex:1 1 11em}
 .grande{font:600 1.12rem/1.35 Sora;letter-spacing:-.01em}.selo{display:inline-block;border-radius:99px;padding:3px 11px;font-size:.82rem;font-weight:600;background:#1a2c36;border:1px solid var(--linha2);white-space:nowrap}.selo.novo{background:var(--ouro-f);border-color:#6d5a22;color:#fbdc87}.selo.queda{background:var(--erro-f);border-color:#7f3a44;color:var(--erro)}.selo.ok{background:var(--verde-f);border-color:#1d6552;color:var(--claro)}
+.escolha.uma{grid-template-columns:minmax(0,1fr)}.escolha span{display:grid;min-width:0}[hidden]{display:none!important}
+.etapas,.historico{list-style:none;margin:0;padding:0}.etapas li{position:relative;display:grid;padding:0 0 16px 30px}.etapas b{font-weight:600}.etapas li:before{content:"";position:absolute;left:1px;top:5px;width:14px;height:14px;border:2px solid var(--linha2);border-radius:50%;background:var(--campo);z-index:1}.etapas li:not(:last-child):after{content:"";position:absolute;left:9px;top:12px;bottom:-6px;width:2px;background:var(--linha2)}.etapas .feita:before{background:var(--verde);border-color:var(--verde)}.etapas .feita:after{background:var(--verde)!important}.etapas li:not(.feita) b{color:var(--fraco)}
+.historico li{display:grid;padding:10px 0;border-top:1px solid var(--linha)}summary{cursor:pointer;min-height:44px;display:list-item;align-content:center;color:var(--claro)}.frete .conta dd{white-space:normal;text-align:right}
 .linha .selo{margin-bottom:6px}
 .lote{background:var(--ouro-f);border-color:#6d5a22}.lote ul{margin:8px 0 0;padding-left:20px}.lote p{margin-top:8px}
 .vazia{text-align:center;padding:36px 20px;display:grid;gap:14px;justify-items:center}
 .qtd{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.qtd label{flex:1 1 130px;max-width:220px}
+ .escolha.tres{grid-template-columns:repeat(3,auto)}
 #aviso{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--tinta);color:#07111a;font-weight:600;padding:12px 18px;border-radius:12px;z-index:9;width:max-content;max-width:calc(100vw - 32px)}#aviso:empty{display:none}
 @media(min-width:900px){
  .entrada{grid-template-columns:1.15fr 1fr;gap:48px 56px;padding-top:36px}.capa{background-position:right 60px;background-size:auto 440px;min-height:560px;gap:28px}.porta{align-self:center}.passos{grid-column:1/-1}.passos ol{grid-template-columns:repeat(4,1fr)}
@@ -69,6 +75,6 @@ main:not(.porta){max-width:1180px;margin:auto;padding:20px 20px 104px;display:gr
  .mercado,.frete{grid-template-columns:repeat(2,minmax(0,1fr))}
  .chamada .bt{width:auto;min-width:260px}.linha{grid-template-columns:1fr auto;align-items:center}.grade{grid-template-columns:repeat(3,1fr)}#aviso{bottom:28px}
 }
-@media(max-width:899px){.mercado li{column-gap:8px}.mercado b{font-size:1rem}.topo .marca small{display:none}.dolar .titulo{flex-wrap:wrap}.fichas{flex-wrap:nowrap;gap:6px}.fichas a{padding:4px 0;flex:1 1 auto;justify-content:center;font-size:.9rem}.capa{background-position:right -60px top 0;background-size:300px}}
+@media(max-width:899px){.escolha.tres{grid-template-columns:1fr}.mercado li{column-gap:8px}.mercado b{font-size:1rem}.topo .marca small{display:none}.dolar .titulo{flex-wrap:wrap}.fichas{flex-wrap:nowrap;gap:6px}.fichas a{padding:4px 0;flex:1 1 auto;justify-content:center;font-size:.9rem}.capa{background-position:right -60px top 0;background-size:300px}}
 .abrindo{padding:40vh 20px;text-align:center;color:var(--fraco)}
 @media(min-width:900px) and (max-width:1050px){nav .ic,.topo .marca small{display:none}nav{margin-left:0}}

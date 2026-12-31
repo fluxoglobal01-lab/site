@@ -1,4 +1,4 @@
-name: Preços da Conab
+name: Preços
 on:
   schedule:
     - cron: '20 11 * * *'
@@ -18,14 +18,17 @@ jobs:
         with:
           fetch-depth: 0
       - run: node .github/precos.mjs precos.json
+      - if: always()
+        continue-on-error: true
+        run: node .github/metais.mjs metais.json
       - name: Grava se mudou
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git diff --quiet precos.json && exit 0
+          git diff --quiet precos.json metais.json && exit 0
           autor() { git log --diff-filter=A --format="$1" -- .github/workflows/precos.yml | tail -1; }
           git config user.name "$(autor %an)"
           git config user.email "$(autor %ae)"
-          git commit -m "Atualiza preços da Conab" precos.json
+          git commit -m "Atualiza preços" precos.json metais.json
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

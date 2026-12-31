@@ -1,8 +1,7 @@
-# Uma vez por dia busca o preço da soja e do milho na Conab e grava em precos.json.
 name: Preços da Conab
 on:
   schedule:
-    - cron: '20 11 * * *' # 8h20 em Brasília
+    - cron: '20 11 * * *'
   push:
     branches: [main]
   workflow_dispatch:
@@ -24,7 +23,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git diff --quiet precos.json && exit 0
-          # Assina como quem publicou esta rotina.
           autor() { git log --diff-filter=A --format="$1" -- .github/workflows/precos.yml | tail -1; }
           git config user.name "$(autor %an)"
           git config user.email "$(autor %ae)"

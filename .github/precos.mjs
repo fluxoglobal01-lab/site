@@ -1,5 +1,4 @@
-// Preço pago ao produtor, por semana, publicado pela Conab. Uso: node scripts/precos.js public/precos.json
-// O arquivo da Conab só traz o ano corrente, por isso as semanas já guardadas são mantidas: a virada do ano não apaga a comparação.
+// O arquivo da Conab só tem o ano corrente, por isso juntamos com o que já foi salvo.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 const URL_CONAB = 'https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosSemanalRegiaoImediata.txt';
@@ -15,7 +14,6 @@ export function lerConab(texto) {
     const c = l.split(';'); const [id, cod, semana, nivel, valor, unidade, kg] = usar.map((i) => (c[i] ?? '').trim());
     if (!PRODUTOS[id] || !REGIOES[cod] || !/PRODUTOR/.test(nivel)) continue;
     const v = Number(valor); const datas = semana.match(/^(\d\d-\d\d-\d{4}) - (\d\d-\d\d-\d{4})$/);
-    // O preço da saca tem de bater com o preço por quilo da mesma linha. Se não bate, a linha não é usada.
     if (!datas || unidade !== '60 kg' || !(v > 0) || !(Math.abs(v / 60 - Number(kg.replace(',', '.'))) <= 0.0101)) { console.error('Linha ignorada:', l.replace(/ +;/g, ';')); continue; }
     lidas.push({ produto: PRODUTOS[id], regiao: REGIOES[cod], inicio: iso(datas[1]), fim: iso(datas[2]), valor: v });
   }

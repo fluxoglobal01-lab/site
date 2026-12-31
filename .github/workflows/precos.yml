@@ -1,0 +1,33 @@
+# Uma vez por dia busca o preço da soja e do milho na Conab e grava em precos.json.
+name: Preços da Conab
+on:
+  schedule:
+    - cron: '20 11 * * *' # 8h20 em Brasília
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: precos
+jobs:
+  precos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: node .github/precos.mjs precos.json
+      - name: Grava se mudou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet precos.json && exit 0
+          # Assina como quem publicou esta rotina.
+          autor() { git log --diff-filter=A --format="$1" -- .github/workflows/precos.yml | tail -1; }
+          git config user.name "$(autor %an)"
+          git config user.email "$(autor %ae)"
+          git commit -m "Atualiza preços da Conab" precos.json
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

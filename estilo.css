@@ -92,3 +92,9 @@ main:not(.porta){max-width:1180px;margin:auto;padding:20px 20px 104px;display:gr
 .chuva-cidade{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.chuva-valores{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chuva-valores .valor{font-size:1.7rem}
 .chuvas>.valores .rola{max-height:none}.chuva-forte{color:#fbdc87;font-weight:700!important}.chuva-pior{color:var(--erro);font-weight:700!important}
 @media(min-width:900px){.chuvas label{max-width:320px}}
+.motor-entrada{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border-color:#1d6552}.motor-entrada .bt{grid-column:1/-1}
+.motor-nota{font:800 2.2rem/1.15 Sora;letter-spacing:-.02em}.motor-nota.ok{color:var(--claro)}.motor-nota.queda{color:var(--erro)}
+.motor-pontos{margin:4px 0 0;padding-left:20px}.motor-pontos.favor ::marker{color:var(--verde)}.motor-pontos.contra ::marker{color:var(--erro)}.motor-pontos.atencao ::marker{color:var(--ouro)}
+.motor-leituras{display:grid;gap:14px}.motor-leituras section{display:grid;gap:8px;align-content:start}.motor-leituras .valor{font-size:1.45rem}.motor-titulo{display:flex;align-items:center;gap:12px}
+@media(min-width:600px){.motor-leituras{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.motor-entrada{grid-template-columns:auto minmax(0,1fr) auto}.motor-entrada .bt{grid-column:auto}.motor-leituras{grid-template-columns:repeat(4,minmax(0,1fr))}}

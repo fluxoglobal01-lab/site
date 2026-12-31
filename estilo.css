@@ -68,6 +68,7 @@ main:not(.porta){max-width:1180px;margin:auto;padding:20px 20px 104px;display:gr
 .etapas,.historico{list-style:none;margin:0;padding:0}.etapas li{position:relative;display:grid;padding:0 0 16px 30px}.etapas b{font-weight:600}.etapas li:before{content:"";position:absolute;left:1px;top:5px;width:14px;height:14px;border:2px solid var(--linha2);border-radius:50%;background:var(--campo);z-index:1}.etapas li:not(:last-child):after{content:"";position:absolute;left:9px;top:12px;bottom:-6px;width:2px;background:var(--linha2)}.etapas .feita:before{background:var(--verde);border-color:var(--verde)}.etapas .feita:after{background:var(--verde)!important}.etapas li:not(.feita) b{color:var(--fraco)}
 .historico li{display:grid;padding:10px 0;border-top:1px solid var(--linha)}summary{cursor:pointer;min-height:44px;display:list-item;align-content:center;color:var(--claro)}.frete .conta dd{white-space:normal;text-align:right}
 .linha .selo{margin-bottom:6px}
+.contra{grid-column:1/-1;border-top:1px solid var(--linha)}.contra form{padding-top:6px}.contra .bt{justify-self:start}.rodadas{list-style:none;margin:6px 0 0;padding:0}.piso dl{margin:0}
 .lote{background:var(--ouro-f);border-color:#6d5a22}.lote ul{margin:8px 0 0;padding-left:20px}.lote p{margin-top:8px}
 .vazia{text-align:center;padding:36px 20px;display:grid;gap:14px;justify-items:center}
 .qtd{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.qtd label{flex:1 1 130px;max-width:220px}

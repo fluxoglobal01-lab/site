@@ -1,7 +1,7 @@
 name: Preços
 on:
   schedule:
-    - cron: '20 11 * * *'
+    - cron: '20 11,14,17,20 * * *'
   push:
     branches: [main]
   workflow_dispatch:

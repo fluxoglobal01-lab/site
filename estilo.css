@@ -72,6 +72,7 @@ main:not(.porta){max-width:1180px;margin:auto;padding:20px 20px 104px;display:gr
 .lote{background:var(--ouro-f);border-color:#6d5a22}.lote ul{margin:8px 0 0;padding-left:20px}.lote p{margin-top:8px}
 .vazia{text-align:center;padding:36px 20px;display:grid;gap:14px;justify-items:center}
 .qtd{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.qtd label{flex:1 1 130px;max-width:220px}
+.linha>.qtd{grid-column:1/-1}
  .escolha.tres{grid-template-columns:repeat(3,auto)}
 #aviso{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--tinta);color:#07111a;font-weight:600;padding:12px 18px;border-radius:12px;z-index:9;width:max-content;max-width:calc(100vw - 32px)}#aviso:empty{display:none}
 @media(min-width:900px){
